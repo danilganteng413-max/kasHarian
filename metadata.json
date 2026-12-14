@@ -1,0 +1,6 @@
+{
+  "name": "KasKu Audit",
+  "description": "Manajemen Keuangan Harian & Opname Audit Mingguan",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

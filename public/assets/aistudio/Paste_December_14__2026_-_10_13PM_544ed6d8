@@ -1,0 +1,1209 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KasKu Pro - Manajemen Keuangan Harian & Audit Mingguan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .tab-active {
+            border-bottom: 2px solid #2563EB;
+            color: #2563EB;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-50 p-2.5 rounded-xl border border-blue-100">
+                        <i data-lucide="wallet" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 tracking-tight">KasKu <span class="text-blue-600">Audit</span></h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">Manajemen Keuangan Harian & Opname Mingguan</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="exportToCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl transition border border-blue-200">
+                        <i data-lucide="download" class="w-4 h-4 text-blue-600"></i>
+                        <span class="hidden sm:inline">Ekspor CSV</span>
+                    </button>
+                    <button onclick="confirmResetData()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-white hover:bg-slate-50 rounded-xl transition border border-slate-200" title="Reset Data ke Awal">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-blue-600"></i>
+                        <span class="hidden md:inline">Reset Demo</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Dashboard Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Saldo Kas -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Saldo Kas</p>
+                    <h2 id="card-saldo" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Rp 0</h2>
+                    <p class="text-xs text-slate-400 mt-1.5 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-blue-600"></span> Pendapatan - Pengeluaran
+                    </p>
+                </div>
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-100">
+                    <i data-lucide="landmark" class="w-6 h-6 text-blue-600"></i>
+                </div>
+            </div>
+
+            <!-- Total Pendapatan -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Pendapatan</p>
+                    <h2 id="card-pendapatan" class="text-xl sm:text-2xl font-bold text-emerald-600 mt-1">Rp 0</h2>
+                    <p id="count-pendapatan" class="text-xs text-slate-400 mt-1.5">0 transaksi masuk</p>
+                </div>
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-100">
+                    <i data-lucide="trending-up" class="w-6 h-6 text-blue-600"></i>
+                </div>
+            </div>
+
+            <!-- Total Pengeluaran -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Pengeluaran</p>
+                    <h2 id="card-pengeluaran" class="text-xl sm:text-2xl font-bold text-rose-600 mt-1">Rp 0</h2>
+                    <p id="count-pengeluaran" class="text-xs text-slate-400 mt-1.5">0 transaksi keluar</p>
+                </div>
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-100">
+                    <i data-lucide="trending-down" class="w-6 h-6 text-blue-600"></i>
+                </div>
+            </div>
+
+            <!-- Total Hutang Belum Lunas -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Hutang Belum Lunas</p>
+                    <h2 id="card-hutang" class="text-xl sm:text-2xl font-bold text-amber-600 mt-1">Rp 0</h2>
+                    <p id="count-hutang" class="text-xs text-slate-400 mt-1.5">0 catatan aktif</p>
+                </div>
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-100">
+                    <i data-lucide="file-warning" class="w-6 h-6 text-blue-600"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="flex border-b border-slate-200 px-4 sm:px-6 overflow-x-auto">
+                <button id="tab-btn-transaksi" onclick="switchTab('transaksi')" class="tab-active flex items-center gap-2 py-4 px-4 text-sm whitespace-nowrap transition">
+                    <i data-lucide="receipt" class="w-4 h-4 text-blue-600"></i>
+                    <span>Catatan Keuangan Harian</span>
+                </button>
+                <button id="tab-btn-audit" onclick="switchTab('audit')" class="flex items-center gap-2 py-4 px-4 text-sm text-slate-500 hover:text-slate-800 whitespace-nowrap transition">
+                    <i data-lucide="clipboard-check" class="w-4 h-4 text-blue-600"></i>
+                    <span>Tabel Opname & Audit Mingguan</span>
+                    <span class="ml-1 px-2 py-0.5 text-[10px] font-semibold bg-blue-100 text-blue-700 rounded-full">1 Minggu</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: CATATAN TRANSAKSI HARIAN -->
+            <div id="tab-content-transaksi" class="p-4 sm:p-6 space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    
+                    <!-- Form Input Transaksi (4 Kolom) -->
+                    <div class="lg:col-span-4 bg-slate-50/70 p-5 rounded-2xl border border-slate-200/80 h-fit">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 id="form-title" class="text-base font-bold text-slate-800 flex items-center gap-2">
+                                <i data-lucide="plus-circle" class="w-5 h-5 text-blue-600"></i>
+                                <span>Catat Transaksi Baru</span>
+                            </h3>
+                            <button id="btn-cancel-edit" onclick="resetForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 underline">Batal Edit</button>
+                        </div>
+
+                        <form id="transaction-form" onsubmit="handleTransactionSubmit(event)" class="space-y-4">
+                            <input type="hidden" id="tx-id">
+
+                            <!-- Jenis Transaksi -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jenis Transaksi</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="tx-type" value="pendapatan" class="peer sr-only" checked onchange="toggleDebtFields()">
+                                        <div class="text-center py-2 px-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-600 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition">
+                                            Pendapatan
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="tx-type" value="pengeluaran" class="peer sr-only" onchange="toggleDebtFields()">
+                                        <div class="text-center py-2 px-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-600 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition">
+                                            Pengeluaran
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="tx-type" value="hutang" class="peer sr-only" onchange="toggleDebtFields()">
+                                        <div class="text-center py-2 px-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-600 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition">
+                                            Hutang
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Nominal Rupiah -->
+                            <div>
+                                <label for="tx-amount" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah (Rp)</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm font-medium">Rp</span>
+                                    <input type="text" id="tx-amount" required placeholder="0" oninput="formatCurrencyInput(this)"
+                                        class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                            </div>
+
+                            <!-- Kategori & Keterangan -->
+                            <div>
+                                <label for="tx-desc" class="block text-xs font-semibold text-slate-700 mb-1">Kategori / Keterangan</label>
+                                <input type="text" id="tx-desc" required placeholder="Contoh: Penjualan Harian, Belanja Bahan, Pinjaman..."
+                                    class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+
+                            <!-- Tanggal & Waktu -->
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label for="tx-datetime" class="block text-xs font-semibold text-slate-700">Tanggal & Waktu</label>
+                                    <button type="button" onclick="setNowDateTime('tx-datetime')" class="text-[11px] text-blue-600 hover:underline font-medium flex items-center gap-1">
+                                        <i data-lucide="clock" class="w-3 h-3 text-blue-600"></i> Waktu Sekarang
+                                    </button>
+                                </div>
+                                <input type="datetime-local" id="tx-datetime" required
+                                    class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+
+                            <!-- Metode Pembayaran -->
+                            <div>
+                                <label for="tx-method" class="block text-xs font-semibold text-slate-700 mb-1">Metode Pembayaran / Akun</label>
+                                <select id="tx-method" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    <option value="Tunai">Tunai (Kas Fisik)</option>
+                                    <option value="Rekening Bank">Rekening Bank (Transfer)</option>
+                                    <option value="E-Wallet">E-Wallet (QRIS / Dana / OVO)</option>
+                                </select>
+                            </div>
+
+                            <!-- Khusus Hutang: Status & Pihak Terkait -->
+                            <div id="debt-extra-fields" class="hidden space-y-3 pt-2 border-t border-slate-200">
+                                <div>
+                                    <label for="tx-debt-status" class="block text-xs font-semibold text-slate-700 mb-1">Status Hutang</label>
+                                    <select id="tx-debt-status" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="Belum Lunas">Belum Lunas</option>
+                                        <option value="Lunas">Lunas</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="btn-submit-tx" class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                                <i data-lucide="save" class="w-4 h-4 text-white"></i>
+                                <span>Simpan Transaksi</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Daftar & Filter Riwayat Transaksi (8 Kolom) -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <!-- Filter & Search Bar -->
+                        <div class="flex flex-col sm:flex-row justify-between gap-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="setFilterType('semua')" id="filter-semua" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition">Semua</button>
+                                <button onclick="setFilterType('pendapatan')" id="filter-pendapatan" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Pendapatan</button>
+                                <button onclick="setFilterType('pengeluaran')" id="filter-pengeluaran" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Pengeluaran</button>
+                                <button onclick="setFilterType('hutang')" id="filter-hutang" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Hutang</button>
+                            </div>
+
+                            <div class="relative w-full sm:w-64">
+                                <i data-lucide="search" class="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="search-tx" oninput="renderTransactions()" placeholder="Cari keterangan atau metode..."
+                                    class="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+
+                        <!-- Tabel Transaksi -->
+                        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                            <th class="py-3.5 px-4">Tanggal & Waktu</th>
+                                            <th class="py-3.5 px-4">Jenis</th>
+                                            <th class="py-3.5 px-4">Keterangan & Metode</th>
+                                            <th class="py-3.5 px-4 text-right">Jumlah</th>
+                                            <th class="py-3.5 px-4 text-center">Status / Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tx-table-body" class="divide-y divide-slate-100 text-sm">
+                                        <!-- Diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="tx-empty-state" class="hidden py-12 text-center">
+                                <div class="inline-flex p-3 bg-blue-50 rounded-full mb-3">
+                                    <i data-lucide="inbox" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <p class="text-sm font-medium text-slate-700">Belum ada catatan transaksi</p>
+                                <p class="text-xs text-slate-400 mt-1">Mulai catat pendapatan, pengeluaran, atau hutang pada formulir di samping.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: OPNAME & AUDIT MINGGUAN (1 MINGGU SEKALI) -->
+            <div id="tab-content-audit" class="hidden p-4 sm:p-6 space-y-6">
+                
+                <!-- Banner Info Opname Mingguan -->
+                <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="p-2.5 bg-white rounded-xl border border-blue-200 shrink-0 mt-0.5">
+                            <i data-lucide="calendar-check" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Jadwal Opname & Audit Kas Rutin (1 Minggu Sekali)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Bandingkan total saldo catatan sistem dengan uang fisik (tunai) dan mutasi rekening aktual setiap akhir minggu untuk memastikan tidak ada selisih.</p>
+                        </div>
+                    </div>
+                    <div class="text-xs font-semibold text-blue-700 bg-white px-3.5 py-2 rounded-xl border border-blue-200 shrink-0">
+                        Siklus: 7 Hari (Mingguan)
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Form Input Audit Mingguan (5 Kolom) -->
+                    <div class="lg:col-span-5 bg-slate-50/70 p-5 rounded-2xl border border-slate-200 h-fit">
+                        <h4 class="text-base font-bold text-slate-800 flex items-center gap-2 mb-4">
+                            <i data-lucide="calculator" class="w-5 h-5 text-blue-600"></i>
+                            <span>Formulir Opname Mingguan Baru</span>
+                        </h4>
+
+                        <form id="audit-form" onsubmit="handleAuditSubmit(event)" class="space-y-4">
+                            <!-- Periode Minggu -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="audit-start" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Mulai Minggu</label>
+                                    <input type="date" id="audit-start" required onchange="calculateSystemWeeklyBalance()"
+                                        class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label for="audit-end" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Akhir Minggu</label>
+                                    <input type="date" id="audit-end" required onchange="calculateSystemWeeklyBalance()"
+                                        class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+
+                            <!-- Ringkasan Saldo Sistem Periode Tersebut -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                <div class="flex justify-between text-xs text-slate-500">
+                                    <span>Pendapatan Periode Ini:</span>
+                                    <span id="audit-sys-in" class="font-semibold text-emerald-600">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-slate-500">
+                                    <span>Pengeluaran Periode Ini:</span>
+                                    <span id="audit-sys-out" class="font-semibold text-rose-600">Rp 0</span>
+                                </div>
+                                <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-slate-700">Saldo Sistem (Netto Minggu Ini):</span>
+                                    <span id="audit-sys-net" class="text-sm font-bold text-blue-600">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between items-center text-[11px] text-slate-400">
+                                    <span>Total Saldo Kas Kumulatif Sistem:</span>
+                                    <span id="audit-sys-cumulative" class="font-medium text-slate-600">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <!-- Input Saldo Fisik / Aktual -->
+                            <div>
+                                <label for="audit-actual" class="block text-xs font-semibold text-slate-700 mb-1">
+                                    Saldo Fisik / Aktual Dihitung (Tunai + Bank + E-Wallet)
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm font-medium">Rp</span>
+                                    <input type="text" id="audit-actual" required placeholder="0" oninput="formatCurrencyInput(this); updateAuditPreview()"
+                                        class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+
+                            <!-- Live Kalkulasi Selisih -->
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between">
+                                <div>
+                                    <p class="text-[11px] font-semibold text-slate-500 uppercase">Selisih (Aktual - Kumulatif Sistem)</p>
+                                    <p id="audit-variance-amount" class="text-base font-bold text-slate-800 mt-0.5">Rp 0</p>
+                                </div>
+                                <span id="audit-variance-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+                                    Menunggu Input
+                                </span>
+                            </div>
+
+                            <!-- Catatan Auditor -->
+                            <div>
+                                <label for="audit-notes" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Hasil Audit / Pemeriksaan</label>
+                                <textarea id="audit-notes" rows="2" placeholder="Contoh: Uang tunai laci sesuai, bukti transfer bank terlampir..."
+                                    class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-white"></i>
+                                <span>Simpan Laporan Audit Mingguan</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tabel Riwayat Opname & Audit Mingguan (7 Kolom) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                                <i data-lucide="table" class="w-5 h-5 text-blue-600"></i>
+                                <span>Tabel Riwayat Opname & Audit (Per 1 Minggu)</span>
+                            </h4>
+                            <span id="audit-total-count" class="text-xs font-medium text-slate-500">0 Laporan</span>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                            <th class="py-3.5 px-4">Periode Minggu</th>
+                                            <th class="py-3.5 px-4 text-right">Saldo Sistem</th>
+                                            <th class="py-3.5 px-4 text-right">Saldo Aktual</th>
+                                            <th class="py-3.5 px-4 text-right">Selisih</th>
+                                            <th class="py-3.5 px-4 text-center">Status Audit</th>
+                                            <th class="py-3.5 px-4 text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="audit-table-body" class="divide-y divide-slate-100 text-sm">
+                                        <!-- Diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="audit-empty-state" class="hidden py-12 text-center">
+                                <div class="inline-flex p-3 bg-blue-50 rounded-full mb-3">
+                                    <i data-lucide="clipboard-list" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <p class="text-sm font-medium text-slate-700">Belum ada riwayat audit mingguan</p>
+                                <p class="text-xs text-slate-400 mt-1">Lakukan opname kas setiap 1 minggu sekali untuk menjaga akurasi keuangan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Modal Konfirmasi / Notifikasi (Pengganti alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-blue-50 rounded-xl">
+                    <i data-lucide="help-circle" class="w-6 h-6 text-blue-600"></i>
+                </div>
+                <h3 id="modal-title" class="text-base font-bold text-slate-900">Konfirmasi</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed">Apakah Anda yakin?</p>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button onclick="closeModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs font-medium">
+            <i data-lucide="check-circle" class="w-4 h-4 text-blue-400"></i>
+            <span id="toast-msg">Berhasil disimpan</span>
+        </div>
+    </div>
+
+    <script>
+        // --- STATE & PENYIMPANAN ---
+        const STORAGE_KEY_TX = 'kasku_transactions_v1';
+        const STORAGE_KEY_AUDIT = 'kasku_audits_v1';
+
+        let transactions = [];
+        let audits = [];
+        let currentFilter = 'semua';
+        let modalCallback = null;
+
+        // Helper mendapatkan string datetime-local sekarang
+        function getLocalDateTimeString(dateObj = new Date()) {
+            const offset = dateObj.getTimezoneOffset() * 60000;
+            return new Date(dateObj.getTime() - offset).toISOString().slice(0, 16);
+        }
+
+        function getLocalDateString(dateObj = new Date()) {
+            const offset = dateObj.getTimezoneOffset() * 60000;
+            return new Date(dateObj.getTime() - offset).toISOString().slice(0, 10);
+        }
+
+        // Data Contoh Realistis jika LocalStorage kosong
+        function getDefaultData() {
+            const now = new Date();
+            const d1 = new Date(now); d1.setDate(now.getDate() - 5);
+            const d2 = new Date(now); d2.setDate(now.getDate() - 3);
+            const d3 = new Date(now); d3.setDate(now.getDate() - 2);
+            const d4 = new Date(now); d4.setDate(now.getDate() - 1);
+
+            const sampleTx = [
+                {
+                    id: 'tx-101',
+                    type: 'pendapatan',
+                    amount: 3500000,
+                    desc: 'Modal Awal & Pemasukan Penjualan Minggu 1',
+                    datetime: getLocalDateTimeString(d1),
+                    method: 'Rekening Bank',
+                    debtStatus: 'Lunas'
+                },
+                {
+                    id: 'tx-102',
+                    type: 'pengeluaran',
+                    amount: 850000,
+                    desc: 'Pembelian Perlengkapan & Operasional',
+                    datetime: getLocalDateTimeString(d2),
+                    method: 'Tunai',
+                    debtStatus: 'Lunas'
+                },
+                {
+                    id: 'tx-103',
+                    type: 'hutang',
+                    amount: 500000,
+                    desc: 'Pinjaman Supplier Bahan Baku (Tempo 7 Hari)',
+                    datetime: getLocalDateTimeString(d3),
+                    method: 'Tunai',
+                    debtStatus: 'Belum Lunas'
+                },
+                {
+                    id: 'tx-104',
+                    type: 'pendapatan',
+                    amount: 1250000,
+                    desc: 'Pendapatan Jasa & Penjualan Harian',
+                    datetime: getLocalDateTimeString(d4),
+                    method: 'E-Wallet',
+                    debtStatus: 'Lunas'
+                },
+                {
+                    id: 'tx-105',
+                    type: 'pengeluaran',
+                    amount: 175000,
+                    desc: 'Biaya Listrik, Internet & Konsumsi Harian',
+                    datetime: getLocalDateTimeString(now),
+                    method: 'E-Wallet',
+                    debtStatus: 'Lunas'
+                }
+            ];
+
+            const lastWeekStart = new Date(now); lastWeekStart.setDate(now.getDate() - 14);
+            const lastWeekEnd = new Date(now); lastWeekEnd.setDate(now.getDate() - 8);
+
+            const sampleAudits = [
+                {
+                    id: 'aud-01',
+                    startDate: getLocalDateString(lastWeekStart),
+                    endDate: getLocalDateString(lastWeekEnd),
+                    systemBalance: 2500000,
+                    actualBalance: 2500000,
+                    variance: 0,
+                    status: 'Sesuai',
+                    notes: 'Audit mingguan rutin: Saldo kas tunai & rekening bank cocok 100%.',
+                    auditedAt: getLocalDateTimeString(lastWeekEnd)
+                }
+            ];
+
+            return { sampleTx, sampleAudits };
+        }
+
+        // Load Data dari LocalStorage
+        function loadData() {
+            const savedTx = localStorage.getItem(STORAGE_KEY_TX);
+            const savedAudit = localStorage.getItem(STORAGE_KEY_AUDIT);
+
+            if (savedTx && savedAudit) {
+                transactions = JSON.parse(savedTx);
+                audits = JSON.parse(savedAudit);
+            } else {
+                const defaults = getDefaultData();
+                transactions = defaults.sampleTx;
+                audits = defaults.sampleAudits;
+                saveData();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
+            localStorage.setItem(STORAGE_KEY_AUDIT, JSON.stringify(audits));
+        }
+
+        // --- FORMATTER RUPIAH & TANGGAL ---
+        function formatRupiah(num) {
+            const isNegative = num < 0;
+            const absVal = Math.abs(Math.round(num));
+            const formatted = absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            return (isNegative ? '-Rp ' : 'Rp ') + formatted;
+        }
+
+        function parseRupiah(str) {
+            if (!str) return 0;
+            return parseInt(str.toString().replace(/[^0-9]/g, ''), 10) || 0;
+        }
+
+        function formatCurrencyInput(input) {
+            let val = input.value.replace(/[^0-9]/g, '');
+            if (!val) {
+                input.value = '';
+                return;
+            }
+            input.value = parseInt(val, 10).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function formatDisplayDateTime(dtStr) {
+            if (!dtStr) return '-';
+            const date = new Date(dtStr);
+            const optionsDate = { day: '2-digit', month: 'short', year: 'numeric' };
+            const optionsTime = { hour: '2-digit', minute: '2-digit' };
+            return `${date.toLocaleDateString('id-ID', optionsDate)} • ${date.toLocaleTimeString('id-ID', optionsTime)} WIB`;
+        }
+
+        function formatDisplayDate(dStr) {
+            if (!dStr) return '-';
+            const date = new Date(dStr + 'T00:00:00');
+            return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        // --- UPDATE DASHBOARD RINGKASAN ---
+        function updateDashboard() {
+            let totalIn = 0;
+            let totalOut = 0;
+            let totalDebtUnpaid = 0;
+            let countIn = 0;
+            let countOut = 0;
+            let countDebt = 0;
+
+            transactions.forEach(tx => {
+                if (tx.type === 'pendapatan') {
+                    totalIn += tx.amount;
+                    countIn++;
+                } else if (tx.type === 'pengeluaran') {
+                    totalOut += tx.amount;
+                    countOut++;
+                } else if (tx.type === 'hutang') {
+                    if (tx.debtStatus === 'Belum Lunas') {
+                        totalDebtUnpaid += tx.amount;
+                        countDebt++;
+                    }
+                }
+            });
+
+            const saldoKas = totalIn - totalOut;
+
+            document.getElementById('card-saldo').textContent = formatRupiah(saldoKas);
+            document.getElementById('card-pendapatan').textContent = formatRupiah(totalIn);
+            document.getElementById('card-pengeluaran').textContent = formatRupiah(totalOut);
+            document.getElementById('card-hutang').textContent = formatRupiah(totalDebtUnpaid);
+
+            document.getElementById('count-pendapatan').textContent = `${countIn} transaksi masuk`;
+            document.getElementById('count-pengeluaran').textContent = `${countOut} transaksi keluar`;
+            document.getElementById('count-hutang').textContent = `${countDebt} catatan aktif`;
+
+            // Update juga nilai saldo sistem kumulatif di form audit
+            calculateSystemWeeklyBalance();
+        }
+
+        // --- TAB NAVIGATION ---
+        function switchTab(tabName) {
+            const btnTx = document.getElementById('tab-btn-transaksi');
+            const btnAudit = document.getElementById('tab-btn-audit');
+            const contentTx = document.getElementById('tab-content-transaksi');
+            const contentAudit = document.getElementById('tab-content-audit');
+
+            if (tabName === 'transaksi') {
+                btnTx.classList.add('tab-active');
+                btnTx.classList.remove('text-slate-500');
+                btnAudit.classList.remove('tab-active');
+                btnAudit.classList.add('text-slate-500');
+                contentTx.classList.remove('hidden');
+                contentAudit.classList.add('hidden');
+            } else {
+                btnAudit.classList.add('tab-active');
+                btnAudit.classList.remove('text-slate-500');
+                btnTx.classList.remove('tab-active');
+                btnTx.classList.add('text-slate-500');
+                contentAudit.classList.remove('hidden');
+                contentTx.classList.add('hidden');
+                calculateSystemWeeklyBalance();
+            }
+            lucide.createIcons();
+        }
+
+        // --- FORM TRANSAKSI & CRUD ---
+        function setNowDateTime(elementId) {
+            document.getElementById(elementId).value = getLocalDateTimeString(new Date());
+        }
+
+        function toggleDebtFields() {
+            const selectedType = document.querySelector('input[name="tx-type"]:checked').value;
+            const debtFields = document.getElementById('debt-extra-fields');
+            if (selectedType === 'hutang') {
+                debtFields.classList.remove('hidden');
+            } else {
+                debtFields.classList.add('hidden');
+            }
+        }
+
+        function handleTransactionSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('tx-id').value;
+            const type = document.querySelector('input[name="tx-type"]:checked').value;
+            const amount = parseRupiah(document.getElementById('tx-amount').value);
+            const desc = document.getElementById('tx-desc').value.trim();
+            const datetime = document.getElementById('tx-datetime').value;
+            const method = document.getElementById('tx-method').value;
+            const debtStatus = type === 'hutang' ? document.getElementById('tx-debt-status').value : 'Lunas';
+
+            if (amount <= 0) {
+                showToast('Jumlah nominal harus lebih dari Rp 0');
+                return;
+            }
+
+            if (id) {
+                // Edit
+                const idx = transactions.findIndex(t => t.id === id);
+                if (idx !== -1) {
+                    transactions[idx] = { id, type, amount, desc, datetime, method, debtStatus };
+                    showToast('Catatan transaksi berhasil diperbarui');
+                }
+            } else {
+                // Baru
+                const newTx = {
+                    id: 'tx-' + Date.now(),
+                    type,
+                    amount,
+                    desc,
+                    datetime,
+                    method,
+                    debtStatus
+                };
+                transactions.unshift(newTx);
+                showToast('Transaksi baru berhasil disimpan');
+            }
+
+            saveData();
+            resetForm();
+            updateDashboard();
+            renderTransactions();
+        }
+
+        function editTransaction(id) {
+            const tx = transactions.find(t => t.id === id);
+            if (!tx) return;
+
+            document.getElementById('tx-id').value = tx.id;
+            document.querySelector(`input[name="tx-type"][value="${tx.type}"]`).checked = true;
+            toggleDebtFields();
+
+            document.getElementById('tx-amount').value = tx.amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            document.getElementById('tx-desc').value = tx.desc;
+            document.getElementById('tx-datetime').value = tx.datetime;
+            document.getElementById('tx-method').value = tx.method;
+            if (tx.type === 'hutang') {
+                document.getElementById('tx-debt-status').value = tx.debtStatus;
+            }
+
+            document.getElementById('form-title').innerHTML = `<i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i><span>Edit Transaksi</span>`;
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            document.getElementById('btn-submit-tx').innerHTML = `<i data-lucide="check" class="w-4 h-4 text-white"></i><span>Perbarui Transaksi</span>`;
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('transaction-form').reset();
+            document.getElementById('tx-id').value = '';
+            setNowDateTime('tx-datetime');
+            toggleDebtFields();
+            document.getElementById('form-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-blue-600"></i><span>Catat Transaksi Baru</span>`;
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            document.getElementById('btn-submit-tx').innerHTML = `<i data-lucide="save" class="w-4 h-4 text-white"></i><span>Simpan Transaksi</span>`;
+            lucide.createIcons();
+        }
+
+        function toggleDebtPaid(id) {
+            const tx = transactions.find(t => t.id === id);
+            if (!tx || tx.type !== 'hutang') return;
+
+            tx.debtStatus = tx.debtStatus === 'Belum Lunas' ? 'Lunas' : 'Belum Lunas';
+            saveData();
+            updateDashboard();
+            renderTransactions();
+            showToast(`Status hutang diubah menjadi ${tx.debtStatus}`);
+        }
+
+        function deleteTransaction(id) {
+            openModal(
+                'Hapus Catatan Transaksi',
+                'Apakah Anda yakin ingin menghapus catatan transaksi ini? Tindakan ini akan memengaruhi perhitungan saldo kas.',
+                () => {
+                    transactions = transactions.filter(t => t.id !== id);
+                    saveData();
+                    updateDashboard();
+                    renderTransactions();
+                    showToast('Transaksi telah dihapus');
+                }
+            );
+        }
+
+        // --- FILTER & RENDER TABEL TRANSAKSI ---
+        function setFilterType(type) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'font-semibold');
+                btn.classList.add('bg-slate-100', 'text-slate-600', 'font-medium');
+            });
+            const activeBtn = document.getElementById('filter-' + type);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600', 'font-medium');
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'font-semibold');
+            renderTransactions();
+        }
+
+        function renderTransactions() {
+            const tbody = document.getElementById('tx-table-body');
+            const emptyState = document.getElementById('tx-empty-state');
+            const searchQuery = document.getElementById('search-tx').value.toLowerCase();
+
+            // Urutkan terbaru di atas
+            const sorted = [...transactions].sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+
+            const filtered = sorted.filter(tx => {
+                const matchType = currentFilter === 'semua' || tx.type === currentFilter;
+                const matchSearch = tx.desc.toLowerCase().includes(searchQuery) || tx.method.toLowerCase().includes(searchQuery);
+                return matchType && matchSearch;
+            });
+
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(tx => {
+                let typeBadge = '';
+                let amountColor = '';
+                let amountPrefix = '';
+
+                if (tx.type === 'pendapatan') {
+                    typeBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    <i data-lucide="arrow-down-left" class="w-3 h-3 text-blue-600"></i> Pendapatan
+                                 </span>`;
+                    amountColor = 'text-emerald-600';
+                    amountPrefix = '+ ';
+                } else if (tx.type === 'pengeluaran') {
+                    typeBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                                    <i data-lucide="arrow-up-right" class="w-3 h-3 text-blue-600"></i> Pengeluaran
+                                 </span>`;
+                    amountColor = 'text-rose-600';
+                    amountPrefix = '- ';
+                } else {
+                    typeBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                                    <i data-lucide="clock" class="w-3 h-3 text-blue-600"></i> Hutang
+                                 </span>`;
+                    amountColor = tx.debtStatus === 'Lunas' ? 'text-slate-400 line-through' : 'text-amber-600';
+                    amountPrefix = '';
+                }
+
+                let statusHtml = '';
+                if (tx.type === 'hutang') {
+                    const isLunas = tx.debtStatus === 'Lunas';
+                    statusHtml = `
+                        <button onclick="toggleDebtPaid('${tx.id}')" title="Klik untuk ubah status Lunas/Belum Lunas"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${isLunas ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'}">
+                            ${tx.debtStatus}
+                        </button>
+                    `;
+                } else {
+                    statusHtml = `<span class="text-xs text-slate-400">Tercatat</span>`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-600 font-medium">
+                        ${formatDisplayDateTime(tx.datetime)}
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        ${typeBadge}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <p class="font-semibold text-slate-800 text-xs sm:text-sm">${tx.desc}</p>
+                        <span class="inline-flex items-center gap-1 text-[11px] text-slate-500 mt-0.5">
+                            <i data-lucide="credit-card" class="w-3 h-3 text-blue-600"></i> ${tx.method}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-xs sm:text-sm ${amountColor}">
+                        ${amountPrefix}${formatRupiah(tx.amount)}
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-center">
+                        <div class="flex items-center justify-center gap-1.5">
+                            ${statusHtml}
+                            <button onclick="editTransaction('${tx.id}')" class="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition" title="Edit">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5 text-blue-600"></i>
+                            </button>
+                            <button onclick="deleteTransaction('${tx.id}')" class="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Hapus">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5 text-blue-600"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            lucide.createIcons();
+        }
+
+        // --- OPNAME & AUDIT MINGGUAN (1 MINGGU SEKALI) ---
+        function initAuditDates() {
+            const today = new Date();
+            const sevenDaysAgo = new Date(today);
+            sevenDaysAgo.setDate(today.getDate() - 6);
+
+            document.getElementById('audit-start').value = getLocalDateString(sevenDaysAgo);
+            document.getElementById('audit-end').value = getLocalDateString(today);
+        }
+
+        function getCumulativeSystemBalance() {
+            let totalIn = 0;
+            let totalOut = 0;
+            transactions.forEach(tx => {
+                if (tx.type === 'pendapatan') totalIn += tx.amount;
+                if (tx.type === 'pengeluaran') totalOut += tx.amount;
+            });
+            return totalIn - totalOut;
+        }
+
+        function calculateSystemWeeklyBalance() {
+            const startStr = document.getElementById('audit-start').value;
+            const endStr = document.getElementById('audit-end').value;
+
+            let weekIn = 0;
+            let weekOut = 0;
+
+            if (startStr && endStr) {
+                const startDate = new Date(startStr + 'T00:00:00');
+                const endDate = new Date(endStr + 'T23:59:59');
+
+                transactions.forEach(tx => {
+                    const txDate = new Date(tx.datetime);
+                    if (txDate >= startDate && txDate <= endDate) {
+                        if (tx.type === 'pendapatan') weekIn += tx.amount;
+                        if (tx.type === 'pengeluaran') weekOut += tx.amount;
+                    }
+                });
+            }
+
+            const weekNet = weekIn - weekOut;
+            const cumulative = getCumulativeSystemBalance();
+
+            document.getElementById('audit-sys-in').textContent = formatRupiah(weekIn);
+            document.getElementById('audit-sys-out').textContent = formatRupiah(weekOut);
+            document.getElementById('audit-sys-net').textContent = formatRupiah(weekNet);
+            document.getElementById('audit-sys-cumulative').textContent = formatRupiah(cumulative);
+
+            updateAuditPreview();
+        }
+
+        function updateAuditPreview() {
+            const actualVal = parseRupiah(document.getElementById('audit-actual').value);
+            const rawInput = document.getElementById('audit-actual').value.trim();
+            const systemBalance = getCumulativeSystemBalance();
+
+            const varAmountEl = document.getElementById('audit-variance-amount');
+            const varBadgeEl = document.getElementById('audit-variance-badge');
+
+            if (!rawInput) {
+                varAmountEl.textContent = 'Rp 0';
+                varAmountEl.className = 'text-base font-bold text-slate-800 mt-0.5';
+                varBadgeEl.textContent = 'Menunggu Input';
+                varBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+                return;
+            }
+
+            const variance = actualVal - systemBalance;
+            varAmountEl.textContent = (variance > 0 ? '+' : '') + formatRupiah(variance);
+
+            if (variance === 0) {
+                varAmountEl.className = 'text-base font-bold text-emerald-600 mt-0.5';
+                varBadgeEl.textContent = 'Sesuai (Balance)';
+                varBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+            } else if (variance < 0) {
+                varAmountEl.className = 'text-base font-bold text-rose-600 mt-0.5';
+                varBadgeEl.textContent = 'Kurang (Defisit)';
+                varBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200';
+            } else {
+                varAmountEl.className = 'text-base font-bold text-blue-600 mt-0.5';
+                varBadgeEl.textContent = 'Lebih (Surplus)';
+                varBadgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200';
+            }
+        }
+
+        function handleAuditSubmit(e) {
+            e.preventDefault();
+            const startDate = document.getElementById('audit-start').value;
+            const endDate = document.getElementById('audit-end').value;
+            const actualBalance = parseRupiah(document.getElementById('audit-actual').value);
+            const notes = document.getElementById('audit-notes').value.trim() || 'Pemeriksaan opname mingguan rutin.';
+            const systemBalance = getCumulativeSystemBalance();
+            const variance = actualBalance - systemBalance;
+
+            let status = 'Sesuai';
+            if (variance < 0) status = 'Kurang';
+            if (variance > 0) status = 'Lebih';
+
+            const newAudit = {
+                id: 'aud-' + Date.now(),
+                startDate,
+                endDate,
+                systemBalance,
+                actualBalance,
+                variance,
+                status,
+                notes,
+                auditedAt: getLocalDateTimeString(new Date())
+            };
+
+            audits.unshift(newAudit);
+            saveData();
+
+            document.getElementById('audit-actual').value = '';
+            document.getElementById('audit-notes').value = '';
+            updateAuditPreview();
+            renderAudits();
+            showToast('Laporan opname & audit mingguan berhasil disimpan');
+        }
+
+        function deleteAudit(id) {
+            openModal(
+                'Hapus Riwayat Audit',
+                'Apakah Anda yakin ingin menghapus catatan laporan opname mingguan ini?',
+                () => {
+                    audits = audits.filter(a => a.id !== id);
+                    saveData();
+                    renderAudits();
+                    showToast('Laporan audit dihapus');
+                }
+            );
+        }
+
+        function renderAudits() {
+            const tbody = document.getElementById('audit-table-body');
+            const emptyState = document.getElementById('audit-empty-state');
+            document.getElementById('audit-total-count').textContent = `${audits.length} Laporan`;
+
+            tbody.innerHTML = '';
+
+            if (audits.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            audits.forEach(aud => {
+                let badgeHtml = '';
+                let varColor = '';
+
+                if (aud.variance === 0) {
+                    badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-blue-600"></i> Sesuai
+                                 </span>`;
+                    varColor = 'text-emerald-600';
+                } else if (aud.variance < 0) {
+                    badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                                    <i data-lucide="alert-triangle" class="w-3 h-3 text-blue-600"></i> Defisit
+                                 </span>`;
+                    varColor = 'text-rose-600';
+                } else {
+                    badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                    <i data-lucide="plus-circle" class="w-3 h-3 text-blue-600"></i> Surplus
+                                 </span>`;
+                    varColor = 'text-blue-600';
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4">
+                        <p class="font-semibold text-xs text-slate-800">${formatDisplayDate(aud.startDate)} - ${formatDisplayDate(aud.endDate)}</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Diaudit: ${formatDisplayDateTime(aud.auditedAt)}</p>
+                        <p class="text-[11px] text-slate-500 italic mt-1">"${aud.notes}"</p>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-right text-xs font-medium text-slate-700">
+                        ${formatRupiah(aud.systemBalance)}
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-right text-xs font-bold text-slate-900">
+                        ${formatRupiah(aud.actualBalance)}
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-right text-xs font-bold ${varColor}">
+                        ${aud.variance > 0 ? '+' : ''}${formatRupiah(aud.variance)}
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-center">
+                        ${badgeHtml}
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-center">
+                        <button onclick="deleteAudit('${aud.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Hapus Laporan">
+                            <i data-lucide="trash-2" class="w-4 h-4 text-blue-600"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            lucide.createIcons();
+        }
+
+        // --- EKSPOR CSV & RESET DATA ---
+        function exportToCSV() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "LAPORAN TRANSAKSI KEUANGAN HARIAN\n";
+            csvContent += "ID,Tanggal & Waktu,Jenis,Keterangan,Metode Pembayaran,Nominal (IDR),Status\n";
+
+            transactions.forEach(tx => {
+                const row = [
+                    tx.id,
+                    `"${tx.datetime}"`,
+                    tx.type.toUpperCase(),
+                    `"${tx.desc.replace(/"/g, '""')}"`,
+                    tx.method,
+                    tx.amount,
+                    tx.debtStatus
+                ].join(",");
+                csvContent += row + "\n";
+            });
+
+            csvContent += "\nLAPORAN OPNAME & AUDIT MINGGUAN\n";
+            csvContent += "Periode Mulai,Periode Akhir,Saldo Sistem,Saldo Aktual,Selisih,Status,Catatan,Waktu Audit\n";
+
+            audits.forEach(aud => {
+                const row = [
+                    aud.startDate,
+                    aud.endDate,
+                    aud.systemBalance,
+                    aud.actualBalance,
+                    aud.variance,
+                    aud.status,
+                    `"${aud.notes.replace(/"/g, '""')}"`,
+                    `"${aud.auditedAt}"`
+                ].join(",");
+                csvContent += row + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Laporan_Keuangan_Audit_${getLocalDateString()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('File CSV laporan berhasil diunduh');
+        }
+
+        function confirmResetData() {
+            openModal(
+                'Reset ke Data Awal (Demo)',
+                'Semua data transaksi dan audit yang Anda tambahkan akan diganti dengan data contoh bawaan. Lanjutkan?',
+                () => {
+                    localStorage.removeItem(STORAGE_KEY_TX);
+                    localStorage.removeItem(STORAGE_KEY_AUDIT);
+                    loadData();
+                    updateDashboard();
+                    renderTransactions();
+                    renderAudits();
+                    showToast('Data berhasil direset ke contoh awal');
+                }
+            );
+        }
+
+        // --- MODAL & TOAST HELPERS ---
+        function openModal(title, message, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            modalCallback = onConfirm;
+
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modalCallback = null;
+        }
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if (modalCallback) modalCallback();
+            closeModal();
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- INISIALISASI APLIKASI ---
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            setNowDateTime('tx-datetime');
+            initAuditDates();
+            updateDashboard();
+            renderTransactions();
+            renderAudits();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
+```
