@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KasKu Audit</string>
+    <string name="title_activity_main">KasKu Audit</string>
+    <string name="package_name">com.kaskuaudit.app</string>
+    <string name="custom_url_scheme">com.kaskuaudit.app</string>
+</resources>

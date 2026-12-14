@@ -1,0 +1,8 @@
+{
+	"appId": "com.kaskuaudit.app",
+	"appName": "KasKu Audit",
+	"webDir": "dist",
+	"android": {
+		"allowMixedContent": false
+	}
+}

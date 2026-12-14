@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { EWalletMutation, EWalletStatusInfo, Transaction } from '../types/finance';
+import { parseEWalletCsvClient } from '../utils/ewalletCsvParser';
 import { formatDisplayDateTime, formatRupiah } from '../utils/formatters';
 
 interface EWalletSyncModalProps {
@@ -85,14 +86,19 @@ export function EWalletSyncModal({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ csvText, defaultProvider }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        onNotify(data.error || 'Gagal membaca file CSV mutasi');
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const data = await res.json();
+        if (!res.ok) {
+          onNotify(data.error || 'Gagal membaca file CSV mutasi');
+          return;
+        }
+        setParsedPreview(data);
         return;
       }
-      setParsedPreview(data);
+      setParsedPreview(parseEWalletCsvClient(csvText, defaultProvider));
     } catch {
-      onNotify('Gagal menghubungi server untuk memproses CSV');
+      setParsedPreview(parseEWalletCsvClient(csvText, defaultProvider));
     } finally {
       setIsParsingCsv(false);
     }
