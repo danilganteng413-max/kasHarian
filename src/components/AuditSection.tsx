@@ -9,6 +9,7 @@ import {
   PlusCircle,
   Table,
   Trash2,
+  X,
 } from 'lucide-react';
 import { AuditStatus, Transaction, WeeklyAudit } from '../types/finance';
 import {
@@ -249,9 +250,24 @@ export function AuditSection({
             </div>
 
             <div className="space-y-3 pt-2 border-t border-slate-200">
-              <p className="text-xs font-bold text-slate-800">
-                Hitung Saldo Aktual per Akun
-              </p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-bold text-slate-800">
+                  Hitung Saldo Aktual per Akun
+                </p>
+                {hasAnyActualInput && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActualTunaiInput('');
+                      setActualBankInput('');
+                      setActualEwalletInput('');
+                    }}
+                    className="text-xs font-medium text-rose-600 hover:underline cursor-pointer"
+                  >
+                    Reset Hitungan
+                  </button>
+                )}
+              </div>
 
               <div>
                 <div className="flex justify-between items-center mb-1">
@@ -278,8 +294,18 @@ export function AuditSection({
                     onChange={(e) =>
                       setActualTunaiInput(formatCurrencyInput(e.target.value))
                     }
-                    className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
+                  {actualTunaiInput && (
+                    <button
+                      type="button"
+                      onClick={() => setActualTunaiInput('')}
+                      className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer"
+                      aria-label="Reset kas tunai"
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -308,8 +334,18 @@ export function AuditSection({
                     onChange={(e) =>
                       setActualBankInput(formatCurrencyInput(e.target.value))
                     }
-                    className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
+                  {actualBankInput && (
+                    <button
+                      type="button"
+                      onClick={() => setActualBankInput('')}
+                      className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer"
+                      aria-label="Reset saldo bank"
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -342,8 +378,18 @@ export function AuditSection({
                     onChange={(e) =>
                       setActualEwalletInput(formatCurrencyInput(e.target.value))
                     }
-                    className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
+                  {actualEwalletInput && (
+                    <button
+                      type="button"
+                      onClick={() => setActualEwalletInput('')}
+                      className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer"
+                      aria-label="Reset saldo e-wallet"
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

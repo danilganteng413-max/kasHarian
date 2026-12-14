@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Clock, Edit3, PlusCircle, Save } from 'lucide-react';
+import { Check, Clock, Edit3, PlusCircle, Save, X } from 'lucide-react';
 import {
   DebtStatus,
   PaymentMethod,
@@ -126,7 +126,7 @@ export function TransactionForm({
             </>
           )}
         </h3>
-        {editingTx && (
+        {editingTx ? (
           <button
             type="button"
             onClick={onCancelEdit}
@@ -134,6 +134,20 @@ export function TransactionForm({
           >
             Batal Edit
           </button>
+        ) : (
+          (amountInput || desc) && (
+            <button
+              type="button"
+              onClick={() => {
+                setAmountInput('');
+                setDesc('');
+                setDueDate('');
+              }}
+              className="text-xs font-medium text-slate-500 hover:text-slate-800 underline cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Reset Input
+            </button>
+          )
         )}
       </div>
 
@@ -190,8 +204,19 @@ export function TransactionForm({
               placeholder="0"
               value={amountInput}
               onChange={(e) => setAmountInput(formatCurrencyInput(e.target.value))}
-              className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
+            {amountInput && (
+              <button
+                type="button"
+                onClick={() => setAmountInput('')}
+                className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer"
+                aria-label="Reset nominal"
+                title="Reset nominal"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
 

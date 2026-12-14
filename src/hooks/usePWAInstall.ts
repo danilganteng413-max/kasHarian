@@ -13,7 +13,15 @@ export function usePWAInstall() {
   const [isEmbeddedIframe, setIsEmbeddedIframe] = useState<boolean>(false);
 
   useEffect(() => {
+    const cap = (
+      window as unknown as {
+        Capacitor?: { isNativePlatform?: () => boolean };
+      }
+    ).Capacitor;
+    const isCapacitorNative = cap?.isNativePlatform?.() === true;
+
     const isStandalone =
+      isCapacitorNative ||
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone ===
         true;

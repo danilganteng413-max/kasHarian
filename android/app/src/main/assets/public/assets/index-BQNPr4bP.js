@@ -12052,6 +12052,29 @@ var Copy = createLucideIcon("copy", [["rect", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Database = createLucideIcon("database", [
+	["ellipse", {
+		cx: "12",
+		cy: "5",
+		rx: "9",
+		ry: "3",
+		key: "msslwz"
+	}],
+	["path", {
+		d: "M3 5V19A9 3 0 0 0 21 19V5",
+		key: "1wlel7"
+	}],
+	["path", {
+		d: "M3 12A9 3 0 0 0 21 12",
+		key: "mv7ke4"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Download = createLucideIcon("download", [
 	["path", {
 		d: "M12 15V3",
@@ -12890,9 +12913,21 @@ function AuditSection({ transactions, audits, onAddAudit, onDeleteAudit }) {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-3 pt-2 border-t border-slate-200",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-bold text-slate-800",
-									children: "Hitung Saldo Aktual per Akun"
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-bold text-slate-800",
+										children: "Hitung Saldo Aktual per Akun"
+									}), hasAnyActualInput && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => {
+											setActualTunaiInput("");
+											setActualBankInput("");
+											setActualEwalletInput("");
+										},
+										className: "text-xs font-medium text-rose-600 hover:underline cursor-pointer",
+										children: "Reset Hitungan"
+									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex justify-between items-center mb-1",
@@ -12906,18 +12941,31 @@ function AuditSection({ transactions, audits, onAddAudit, onDeleteAudit }) {
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "relative",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs font-medium",
-										children: "Rp"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "audit-actual-tunai",
-										type: "text",
-										inputMode: "numeric",
-										placeholder: "0",
-										value: actualTunaiInput,
-										onChange: (e) => setActualTunaiInput(formatCurrencyInput(e.target.value)),
-										className: "w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-									})]
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs font-medium",
+											children: "Rp"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "audit-actual-tunai",
+											type: "text",
+											inputMode: "numeric",
+											placeholder: "0",
+											value: actualTunaiInput,
+											onChange: (e) => setActualTunaiInput(formatCurrencyInput(e.target.value)),
+											className: "w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+										}),
+										actualTunaiInput && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setActualTunaiInput(""),
+											className: "absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer",
+											"aria-label": "Reset kas tunai",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+												className: "w-3.5 h-3.5",
+												"aria-hidden": "true"
+											})
+										})
+									]
 								})] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex justify-between items-center mb-1",
@@ -12931,18 +12979,31 @@ function AuditSection({ transactions, audits, onAddAudit, onDeleteAudit }) {
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "relative",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs font-medium",
-										children: "Rp"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "audit-actual-bank",
-										type: "text",
-										inputMode: "numeric",
-										placeholder: "0",
-										value: actualBankInput,
-										onChange: (e) => setActualBankInput(formatCurrencyInput(e.target.value)),
-										className: "w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-									})]
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs font-medium",
+											children: "Rp"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "audit-actual-bank",
+											type: "text",
+											inputMode: "numeric",
+											placeholder: "0",
+											value: actualBankInput,
+											onChange: (e) => setActualBankInput(formatCurrencyInput(e.target.value)),
+											className: "w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+										}),
+										actualBankInput && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setActualBankInput(""),
+											className: "absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer",
+											"aria-label": "Reset saldo bank",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+												className: "w-3.5 h-3.5",
+												"aria-hidden": "true"
+											})
+										})
+									]
 								})] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex justify-between items-center mb-1",
@@ -12962,18 +13023,31 @@ function AuditSection({ transactions, audits, onAddAudit, onDeleteAudit }) {
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "relative",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs font-medium",
-										children: "Rp"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "audit-actual-ewallet",
-										type: "text",
-										inputMode: "numeric",
-										placeholder: "0",
-										value: actualEwalletInput,
-										onChange: (e) => setActualEwalletInput(formatCurrencyInput(e.target.value)),
-										className: "w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-									})]
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 text-xs font-medium",
+											children: "Rp"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "audit-actual-ewallet",
+											type: "text",
+											inputMode: "numeric",
+											placeholder: "0",
+											value: actualEwalletInput,
+											onChange: (e) => setActualEwalletInput(formatCurrencyInput(e.target.value)),
+											className: "w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+										}),
+										actualEwalletInput && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setActualEwalletInput(""),
+											className: "absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer",
+											"aria-label": "Reset saldo e-wallet",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+												className: "w-3.5 h-3.5",
+												"aria-hidden": "true"
+											})
+										})
+									]
 								})] })
 							]
 						}),
@@ -13932,7 +14006,7 @@ function usePWAInstall() {
 	const [isIOS, setIsIOS] = (0, import_react.useState)(false);
 	const [isEmbeddedIframe, setIsEmbeddedIframe] = (0, import_react.useState)(false);
 	(0, import_react.useEffect)(() => {
-		const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+		const isStandalone = window.Capacitor?.isNativePlatform?.() === true || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 		setIsInstalled(isStandalone);
 		const userAgent = window.navigator.userAgent.toLowerCase();
 		setIsIOS(/iphone|ipad|ipod/.test(userAgent));
@@ -14121,6 +14195,243 @@ function PWAInstallButton() {
 			]
 		})
 	})] });
+}
+// src/components/ResetDataModal.tsx
+function ResetDataModal({ isOpen, onClose, totalIn, countIn, totalOut, countOut, totalDebt, countDebt, countAudits, onExecuteReset }) {
+	const [pendingAction, setPendingAction] = (0, import_react.useState)(null);
+	if (!isOpen) return null;
+	const totalTxCount = countIn + countOut + countDebt;
+	const actionDetails = {
+		"clear-all": {
+			title: "Kosongkan Semua Data (Mulai dari Rp 0)",
+			confirmText: "Semua catatan pendapatan, pengeluaran, hutang, dan laporan audit mingguan akan dihapus permanen agar semua nominal menjadi Rp 0."
+		},
+		"clear-pendapatan": {
+			title: "Hapus Semua Data Pendapatan",
+			confirmText: `Sebanyak ${countIn} catatan pendapatan (${formatRupiah(totalIn)}) akan dihapus dan Total Pendapatan menjadi Rp 0.`
+		},
+		"clear-pengeluaran": {
+			title: "Hapus Semua Data Pengeluaran",
+			confirmText: `Sebanyak ${countOut} catatan pengeluaran (${formatRupiah(totalOut)}) akan dihapus dan Total Pengeluaran menjadi Rp 0.`
+		},
+		"clear-hutang": {
+			title: "Hapus Semua Data Hutang",
+			confirmText: `Sebanyak ${countDebt} catatan hutang akan dihapus dan nominal Hutang menjadi Rp 0.`
+		},
+		"clear-audits": {
+			title: "Hapus Semua Riwayat Audit Mingguan",
+			confirmText: `Sebanyak ${countAudits} laporan opname & audit mingguan akan dihapus.`
+		},
+		"restore-demo": {
+			title: "Isi Ulang Data Contoh (Demo)",
+			confirmText: "Data saat ini akan diganti dengan data contoh bawaan aplikasi."
+		}
+	};
+	const handleClose = () => {
+		setPendingAction(null);
+		onClose();
+	};
+	const handleConfirmPending = () => {
+		if (!pendingAction) return;
+		onExecuteReset(pendingAction);
+		setPendingAction(null);
+		onClose();
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-xs p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "reset-modal-title",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full max-w-lg rounded-xl bg-white border border-slate-200 shadow-xl overflow-hidden",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "p-2 bg-rose-50 rounded-lg text-rose-600 shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						id: "reset-modal-title",
+						className: "text-base font-bold text-slate-900",
+						children: "Reset & Hapus Data"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-slate-500",
+						children: "Kosongkan nominal ke Rp 0 atau hapus data tertentu"
+					})] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: handleClose,
+					className: "p-1.5 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer",
+					"aria-label": "Tutup",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+						className: "w-4 h-4",
+						"aria-hidden": "true"
+					})
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "p-5 space-y-4 max-h-[80vh] overflow-y-auto",
+				children: pendingAction ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-4 rounded-lg bg-rose-50 border border-rose-200 flex items-start gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {
+							className: "w-5 h-5 text-rose-600 shrink-0 mt-0.5",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm font-bold text-slate-900",
+								children: actionDetails[pendingAction].title
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-700 leading-relaxed",
+								children: actionDetails[pendingAction].confirmText
+							})]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex justify-end gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setPendingAction(null),
+							className: "px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer",
+							children: "Kembali"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: handleConfirmPending,
+							className: "px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors cursor-pointer",
+							children: "Ya, Hapus & Reset"
+						})]
+					})]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						disabled: totalTxCount === 0 && countAudits === 0,
+						onClick: () => setPendingAction("clear-all"),
+						className: "w-full p-4 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-50 disabled:opacity-50 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm font-bold text-rose-800",
+							children: "Kosongkan Semua Data (Mulai dari Rp 0)"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-rose-700/80 mt-0.5",
+							children: "Hapus seluruh pendapatan, pengeluaran, hutang, dan audit agar Anda bisa input data baru dari nol."
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {
+							className: "w-5 h-5 text-rose-600 shrink-0",
+							"aria-hidden": "true"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs font-semibold text-slate-500",
+								children: "Hapus & Reset per Kategori"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: countIn === 0,
+								onClick: () => setPendingAction("clear-pendapatan"),
+								className: "w-full px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs sm:text-sm font-semibold text-slate-900",
+									children: "Hapus Semua Pendapatan"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xs text-slate-500 font-mono-tabular",
+									children: [
+										countIn,
+										" transaksi · ",
+										formatRupiah(totalIn)
+									]
+								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-semibold text-rose-600 whitespace-nowrap shrink-0",
+									children: "Reset Rp 0"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: countOut === 0,
+								onClick: () => setPendingAction("clear-pengeluaran"),
+								className: "w-full px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs sm:text-sm font-semibold text-slate-900",
+									children: "Hapus Semua Pengeluaran"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xs text-slate-500 font-mono-tabular",
+									children: [
+										countOut,
+										" transaksi · ",
+										formatRupiah(totalOut)
+									]
+								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-semibold text-rose-600 whitespace-nowrap shrink-0",
+									children: "Reset Rp 0"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: countDebt === 0,
+								onClick: () => setPendingAction("clear-hutang"),
+								className: "w-full px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs sm:text-sm font-semibold text-slate-900",
+									children: "Hapus Semua Hutang"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xs text-slate-500 font-mono-tabular",
+									children: [
+										countDebt,
+										" catatan · Belum Lunas ",
+										formatRupiah(totalDebt)
+									]
+								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-semibold text-rose-600 whitespace-nowrap shrink-0",
+									children: "Reset Rp 0"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: countAudits === 0,
+								onClick: () => setPendingAction("clear-audits"),
+								className: "w-full px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs sm:text-sm font-semibold text-slate-900",
+									children: "Hapus Riwayat Audit Mingguan"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xs text-slate-500 tabular-nums",
+									children: [countAudits, " laporan tersimpan"]
+								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-semibold text-rose-600 whitespace-nowrap shrink-0",
+									children: "Kosongkan"
+								})]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pt-2 border-t border-slate-200",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setPendingAction("restore-demo"),
+							className: "w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Database, {
+									className: "w-4 h-4 text-slate-500",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-semibold text-slate-700",
+									children: "Isi Ulang Data Contoh (Demo)"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs font-medium text-blue-600",
+								children: "Pulihkan Demo"
+							})]
+						})
+					})
+				] })
+			})]
+		})
+	});
 }
 // src/components/SummaryCards.tsx
 function SummaryCards({ saldoKas, totalIn, totalOut, totalDebtUnpaid, countIn, countOut, countDebt, tunaiBalance, bankBalance, ewalletBalance, ewalletSyncCount, autoSyncEnabled, onOpenEWalletSync }) {
@@ -14419,11 +14730,20 @@ function TransactionForm({ editingTx, onSave, onCancelEdit, onNotify }) {
 					className: "w-4 h-4 text-blue-600",
 					"aria-hidden": "true"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Catat Transaksi Baru" })] })
-			}), editingTx && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			}), editingTx ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: onCancelEdit,
 				className: "text-xs font-medium text-slate-600 hover:text-slate-900 underline cursor-pointer whitespace-nowrap shrink-0",
 				children: "Batal Edit"
+			}) : (amountInput || desc) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				onClick: () => {
+					setAmountInput("");
+					setDesc("");
+					setDueDate("");
+				},
+				className: "text-xs font-medium text-slate-500 hover:text-slate-800 underline cursor-pointer whitespace-nowrap shrink-0",
+				children: "Reset Input"
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 			onSubmit: handleSubmit,
@@ -14453,19 +14773,33 @@ function TransactionForm({ editingTx, onSave, onCancelEdit, onNotify }) {
 					children: "Jumlah (Rp)"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "relative",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 text-sm font-medium",
-						children: "Rp"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-						id: "tx-amount",
-						type: "text",
-						inputMode: "numeric",
-						required: true,
-						placeholder: "0",
-						value: amountInput,
-						onChange: (e) => setAmountInput(formatCurrencyInput(e.target.value)),
-						className: "w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-					})]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 text-sm font-medium",
+							children: "Rp"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							id: "tx-amount",
+							type: "text",
+							inputMode: "numeric",
+							required: true,
+							placeholder: "0",
+							value: amountInput,
+							onChange: (e) => setAmountInput(formatCurrencyInput(e.target.value)),
+							className: "w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-semibold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+						}),
+						amountInput && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setAmountInput(""),
+							className: "absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer",
+							"aria-label": "Reset nominal",
+							title: "Reset nominal",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+								className: "w-4 h-4",
+								"aria-hidden": "true"
+							})
+						})
+					]
 				})] }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -14904,6 +15238,7 @@ function TransactionTable({ transactions, filterType, accountFilter, searchQuery
 var STORAGE_KEY_TX = "kasku_transactions_v1";
 var STORAGE_KEY_AUDIT = "kasku_audits_v1";
 var STORAGE_KEY_AUTOSYNC = "kasku_ewallet_autosync_v1";
+var STORAGE_KEY_INITIALIZED = "kasku_initialized_v1";
 function getDefaultData() {
 	const now = /* @__PURE__ */ new Date();
 	const d1 = new Date(now);
@@ -15007,11 +15342,12 @@ function loadInitialData() {
 	try {
 		const savedAutoSync = localStorage.getItem(STORAGE_KEY_AUTOSYNC);
 		if (savedAutoSync !== null) autoSync = savedAutoSync === "true";
+		const initialized = localStorage.getItem(STORAGE_KEY_INITIALIZED) === "true";
 		const savedTx = localStorage.getItem(STORAGE_KEY_TX);
 		const savedAudit = localStorage.getItem(STORAGE_KEY_AUDIT);
-		if (savedTx && savedAudit) return {
-			txs: JSON.parse(savedTx),
-			audits: JSON.parse(savedAudit),
+		if (savedTx !== null || savedAudit !== null || initialized) return {
+			txs: savedTx ? JSON.parse(savedTx) : [],
+			audits: savedAudit ? JSON.parse(savedAudit) : [],
 			autoSync
 		};
 	} catch {}
@@ -15032,6 +15368,7 @@ function App() {
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
 	const [editingTx, setEditingTx] = (0, import_react.useState)(null);
 	const [ewalletModalOpen, setEwalletModalOpen] = (0, import_react.useState)(false);
+	const [resetModalOpen, setResetModalOpen] = (0, import_react.useState)(false);
 	const [ewalletStatus, setEwalletStatus] = (0, import_react.useState)(null);
 	const [autoSyncEnabled, setAutoSyncEnabled] = (0, import_react.useState)(initialData.autoSync);
 	const [isSyncing, setIsSyncing] = (0, import_react.useState)(false);
@@ -15053,6 +15390,7 @@ function App() {
 	}, [transactions]);
 	(0, import_react.useEffect)(() => {
 		try {
+			localStorage.setItem(STORAGE_KEY_INITIALIZED, "true");
 			localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
 			localStorage.setItem(STORAGE_KEY_AUDIT, JSON.stringify(audits));
 			localStorage.setItem(STORAGE_KEY_AUTOSYNC, String(autoSyncEnabled));
@@ -15156,6 +15494,7 @@ function App() {
 		let countIn = 0;
 		let countOut = 0;
 		let countDebt = 0;
+		let countDebtAll = 0;
 		let tunaiBalance = 0;
 		let bankBalance = 0;
 		let ewalletBalance = 0;
@@ -15173,9 +15512,12 @@ function App() {
 				if (tx.method === "Tunai") tunaiBalance -= tx.amount;
 				else if (tx.method === "Rekening Bank") bankBalance -= tx.amount;
 				else if (tx.method === "E-Wallet") ewalletBalance -= tx.amount;
-			} else if (tx.type === "hutang" && tx.debtStatus === "Belum Lunas") {
-				totalDebtUnpaid += tx.amount;
-				countDebt += 1;
+			} else if (tx.type === "hutang") {
+				countDebtAll += 1;
+				if (tx.debtStatus === "Belum Lunas") {
+					totalDebtUnpaid += tx.amount;
+					countDebt += 1;
+				}
 			}
 			if (tx.source === "ewallet-sync") ewalletSyncCount += 1;
 		});
@@ -15187,6 +15529,7 @@ function App() {
 			countIn,
 			countOut,
 			countDebt,
+			countDebtAll,
 			tunaiBalance,
 			bankBalance,
 			ewalletBalance,
@@ -15272,21 +15615,44 @@ function App() {
 		URL.revokeObjectURL(url);
 		showToast("File CSV laporan berhasil diunduh");
 	};
-	const handleConfirmResetData = () => {
-		setModalState({
-			isOpen: true,
-			title: "Reset ke Data Awal (Demo)",
-			message: "Semua data transaksi dan audit yang Anda tambahkan akan diganti dengan data contoh bawaan. Lanjutkan?",
-			onConfirm: () => {
-				localStorage.removeItem(STORAGE_KEY_TX);
-				localStorage.removeItem(STORAGE_KEY_AUDIT);
-				const defaults = getDefaultData();
-				setTransactions(defaults.sampleTx);
-				setAudits(defaults.sampleAudits);
-				setEditingTx(null);
-				showToast("Data berhasil direset ke contoh awal");
-			}
-		});
+	const handleExecuteReset = (action) => {
+		if (action === "clear-all") {
+			setTransactions([]);
+			setAudits([]);
+			setEditingTx(null);
+			showToast("Semua data dikosongkan. Nominal direset ke Rp 0");
+			return;
+		}
+		if (action === "clear-pendapatan") {
+			setTransactions((prev) => prev.filter((tx) => tx.type !== "pendapatan"));
+			if (editingTx?.type === "pendapatan") setEditingTx(null);
+			showToast("Semua data pendapatan telah dihapus");
+			return;
+		}
+		if (action === "clear-pengeluaran") {
+			setTransactions((prev) => prev.filter((tx) => tx.type !== "pengeluaran"));
+			if (editingTx?.type === "pengeluaran") setEditingTx(null);
+			showToast("Semua data pengeluaran telah dihapus");
+			return;
+		}
+		if (action === "clear-hutang") {
+			setTransactions((prev) => prev.filter((tx) => tx.type !== "hutang"));
+			if (editingTx?.type === "hutang") setEditingTx(null);
+			showToast("Semua data hutang telah dihapus");
+			return;
+		}
+		if (action === "clear-audits") {
+			setAudits([]);
+			showToast("Semua riwayat audit mingguan telah dihapus");
+			return;
+		}
+		if (action === "restore-demo") {
+			const defaults = getDefaultData();
+			setTransactions(defaults.sampleTx);
+			setAudits(defaults.sampleAudits);
+			setEditingTx(null);
+			showToast("Data contoh (demo) berhasil dipulihkan");
+		}
 	};
 	const closeModal = () => {
 		setModalState((prev) => ({
@@ -15299,7 +15665,7 @@ function App() {
 		className: "min-h-screen flex flex-col bg-slate-50 text-slate-900",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-				className: "bg-white border-b border-slate-200 sticky top-0 z-30",
+				className: "bg-white border-b border-slate-200 sticky top-0 z-30 pt-[env(safe-area-inset-top)]",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -15342,16 +15708,13 @@ function App() {
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
-										onClick: handleConfirmResetData,
-										className: "inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-white hover:bg-slate-50 rounded-lg transition-colors border border-slate-200 cursor-pointer whitespace-nowrap shrink-0",
-										title: "Reset Data ke Awal",
+										onClick: () => setResetModalOpen(true),
+										className: "inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 rounded-lg transition-colors border border-slate-200 cursor-pointer whitespace-nowrap shrink-0",
+										title: "Reset & Hapus Data",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
-											className: "w-4 h-4 text-slate-500",
+											className: "w-4 h-4 text-rose-600",
 											"aria-hidden": "true"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "hidden md:inline",
-											children: "Reset Demo"
-										})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Reset Data" })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
@@ -15453,6 +15816,18 @@ function App() {
 				onManualSync: () => syncEWalletMutations(false),
 				onImportMutations: importEWalletMutations,
 				onNotify: showToast
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResetDataModal, {
+				isOpen: resetModalOpen,
+				onClose: () => setResetModalOpen(false),
+				totalIn: summary.totalIn,
+				countIn: summary.countIn,
+				totalOut: summary.totalOut,
+				countOut: summary.countOut,
+				totalDebt: summary.totalDebtUnpaid,
+				countDebt: summary.countDebtAll,
+				countAudits: audits.length,
+				onExecuteReset: handleExecuteReset
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConfirmModal, {
 				isOpen: modalState.isOpen,

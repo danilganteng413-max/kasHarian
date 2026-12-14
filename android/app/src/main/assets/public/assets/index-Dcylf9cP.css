@@ -92,6 +92,7 @@
     --color-rose-200: oklch(89.2% .058 10.001);
     --color-rose-600: oklch(58.6% .253 17.585);
     --color-rose-700: oklch(51.4% .222 16.935);
+    --color-rose-800: oklch(45.5% .188 13.697);
     --color-slate-50: oklch(98.4% .003 247.858);
     --color-slate-100: oklch(96.8% .007 247.896);
     --color-slate-200: oklch(92.9% .013 255.508);
@@ -104,6 +105,7 @@
     --color-white: #fff;
     --spacing: .25rem;
     --container-md: 28rem;
+    --container-lg: 32rem;
     --container-2xl: 42rem;
     --container-7xl: 80rem;
     --text-xs: .75rem;
@@ -454,6 +456,10 @@
     top: 50%;
   }
 
+  .right-0 {
+    right: 0;
+  }
+
   .right-5 {
     right: calc(var(--spacing) * 5);
   }
@@ -598,6 +604,10 @@
     max-height: calc(var(--spacing) * 44);
   }
 
+  .max-h-\[80vh\] {
+    max-height: 80vh;
+  }
+
   .max-h-\[90vh\] {
     max-height: 90vh;
   }
@@ -644,6 +654,10 @@
 
   .max-w-7xl {
     max-width: var(--container-7xl);
+  }
+
+  .max-w-lg {
+    max-width: var(--container-lg);
   }
 
   .max-w-md {
@@ -1007,6 +1021,20 @@
     background-color: var(--color-rose-50);
   }
 
+  .bg-rose-50\/70 {
+    background-color: #fff1f2b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-rose-50\/70 {
+      background-color: color-mix(in oklab, var(--color-rose-50) 70%, transparent);
+    }
+  }
+
+  .bg-rose-600 {
+    background-color: var(--color-rose-600);
+  }
+
   .bg-slate-50 {
     background-color: var(--color-slate-50);
   }
@@ -1195,12 +1223,28 @@
     padding-top: calc(var(--spacing) * 3);
   }
 
+  .pt-\[env\(safe-area-inset-top\)\] {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .pr-2\.5 {
+    padding-right: calc(var(--spacing) * 2.5);
+  }
+
   .pr-3 {
     padding-right: calc(var(--spacing) * 3);
   }
 
   .pr-4 {
     padding-right: calc(var(--spacing) * 4);
+  }
+
+  .pr-8 {
+    padding-right: calc(var(--spacing) * 8);
+  }
+
+  .pr-9 {
+    padding-right: calc(var(--spacing) * 9);
   }
 
   .pl-3 {
@@ -1340,6 +1384,20 @@
 
   .text-rose-700 {
     color: var(--color-rose-700);
+  }
+
+  .text-rose-700\/80 {
+    color: #c20039cc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-rose-700\/80 {
+      color: color-mix(in oklab, var(--color-rose-700) 80%, transparent);
+    }
+  }
+
+  .text-rose-800 {
+    color: var(--color-rose-800);
   }
 
   .text-slate-100 {
@@ -1509,6 +1567,10 @@
 
     .hover\:bg-rose-50:hover {
       background-color: var(--color-rose-50);
+    }
+
+    .hover\:bg-rose-700:hover {
+      background-color: var(--color-rose-700);
     }
 
     .hover\:bg-slate-50:hover {

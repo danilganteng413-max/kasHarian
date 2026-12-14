@@ -4,6 +4,7 @@ import { getLocalDateString, getLocalDateTimeString } from '../utils/formatters'
 export const STORAGE_KEY_TX = 'kasku_transactions_v1';
 export const STORAGE_KEY_AUDIT = 'kasku_audits_v1';
 export const STORAGE_KEY_AUTOSYNC = 'kasku_ewallet_autosync_v1';
+export const STORAGE_KEY_INITIALIZED = 'kasku_initialized_v1';
 
 export function getDefaultData(): {
   sampleTx: Transaction[];

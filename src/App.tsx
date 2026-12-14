@@ -11,6 +11,7 @@ import { ConfirmModal } from './components/ConfirmModal';
 import { EWalletSyncModal } from './components/EWalletSyncModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { ResetActionType, ResetDataModal } from './components/ResetDataModal';
 import { SummaryCards } from './components/SummaryCards';
 import { Toast } from './components/Toast';
 import { TransactionForm } from './components/TransactionForm';
@@ -19,6 +20,7 @@ import {
   getDefaultData,
   STORAGE_KEY_AUDIT,
   STORAGE_KEY_AUTOSYNC,
+  STORAGE_KEY_INITIALIZED,
   STORAGE_KEY_TX,
 } from './data/defaultData';
 import {
@@ -54,12 +56,13 @@ function loadInitialData(): {
     if (savedAutoSync !== null) {
       autoSync = savedAutoSync === 'true';
     }
+    const initialized = localStorage.getItem(STORAGE_KEY_INITIALIZED) === 'true';
     const savedTx = localStorage.getItem(STORAGE_KEY_TX);
     const savedAudit = localStorage.getItem(STORAGE_KEY_AUDIT);
-    if (savedTx && savedAudit) {
+    if (savedTx !== null || savedAudit !== null || initialized) {
       return {
-        txs: JSON.parse(savedTx) as Transaction[],
-        audits: JSON.parse(savedAudit) as WeeklyAudit[],
+        txs: savedTx ? (JSON.parse(savedTx) as Transaction[]) : [],
+        audits: savedAudit ? (JSON.parse(savedAudit) as WeeklyAudit[]) : [],
         autoSync,
       };
     }
@@ -82,6 +85,7 @@ export default function App() {
   const [editingTx, setEditingTx] = useState<Transaction | null>(null);
 
   const [ewalletModalOpen, setEwalletModalOpen] = useState<boolean>(false);
+  const [resetModalOpen, setResetModalOpen] = useState<boolean>(false);
   const [ewalletStatus, setEwalletStatus] = useState<EWalletStatusInfo | null>(null);
   const [autoSyncEnabled, setAutoSyncEnabled] = useState<boolean>(initialData.autoSync);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
@@ -107,6 +111,7 @@ export default function App() {
 
   useEffect(() => {
     try {
+      localStorage.setItem(STORAGE_KEY_INITIALIZED, 'true');
       localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
       localStorage.setItem(STORAGE_KEY_AUDIT, JSON.stringify(audits));
       localStorage.setItem(STORAGE_KEY_AUTOSYNC, String(autoSyncEnabled));
@@ -233,6 +238,7 @@ export default function App() {
     let countIn = 0;
     let countOut = 0;
     let countDebt = 0;
+    let countDebtAll = 0;
     let tunaiBalance = 0;
     let bankBalance = 0;
     let ewalletBalance = 0;
@@ -251,9 +257,12 @@ export default function App() {
         if (tx.method === 'Tunai') tunaiBalance -= tx.amount;
         else if (tx.method === 'Rekening Bank') bankBalance -= tx.amount;
         else if (tx.method === 'E-Wallet') ewalletBalance -= tx.amount;
-      } else if (tx.type === 'hutang' && tx.debtStatus === 'Belum Lunas') {
-        totalDebtUnpaid += tx.amount;
-        countDebt += 1;
+      } else if (tx.type === 'hutang') {
+        countDebtAll += 1;
+        if (tx.debtStatus === 'Belum Lunas') {
+          totalDebtUnpaid += tx.amount;
+          countDebt += 1;
+        }
       }
 
       if (tx.source === 'ewallet-sync') {
@@ -269,6 +278,7 @@ export default function App() {
       countIn,
       countOut,
       countDebt,
+      countDebtAll,
       tunaiBalance,
       bankBalance,
       ewalletBalance,
@@ -383,22 +393,44 @@ export default function App() {
     showToast('File CSV laporan berhasil diunduh');
   };
 
-  const handleConfirmResetData = () => {
-    setModalState({
-      isOpen: true,
-      title: 'Reset ke Data Awal (Demo)',
-      message:
-        'Semua data transaksi dan audit yang Anda tambahkan akan diganti dengan data contoh bawaan. Lanjutkan?',
-      onConfirm: () => {
-        localStorage.removeItem(STORAGE_KEY_TX);
-        localStorage.removeItem(STORAGE_KEY_AUDIT);
-        const defaults = getDefaultData();
-        setTransactions(defaults.sampleTx);
-        setAudits(defaults.sampleAudits);
-        setEditingTx(null);
-        showToast('Data berhasil direset ke contoh awal');
-      },
-    });
+  const handleExecuteReset = (action: ResetActionType) => {
+    if (action === 'clear-all') {
+      setTransactions([]);
+      setAudits([]);
+      setEditingTx(null);
+      showToast('Semua data dikosongkan. Nominal direset ke Rp 0');
+      return;
+    }
+    if (action === 'clear-pendapatan') {
+      setTransactions((prev) => prev.filter((tx) => tx.type !== 'pendapatan'));
+      if (editingTx?.type === 'pendapatan') setEditingTx(null);
+      showToast('Semua data pendapatan telah dihapus');
+      return;
+    }
+    if (action === 'clear-pengeluaran') {
+      setTransactions((prev) => prev.filter((tx) => tx.type !== 'pengeluaran'));
+      if (editingTx?.type === 'pengeluaran') setEditingTx(null);
+      showToast('Semua data pengeluaran telah dihapus');
+      return;
+    }
+    if (action === 'clear-hutang') {
+      setTransactions((prev) => prev.filter((tx) => tx.type !== 'hutang'));
+      if (editingTx?.type === 'hutang') setEditingTx(null);
+      showToast('Semua data hutang telah dihapus');
+      return;
+    }
+    if (action === 'clear-audits') {
+      setAudits([]);
+      showToast('Semua riwayat audit mingguan telah dihapus');
+      return;
+    }
+    if (action === 'restore-demo') {
+      const defaults = getDefaultData();
+      setTransactions(defaults.sampleTx);
+      setAudits(defaults.sampleAudits);
+      setEditingTx(null);
+      showToast('Data contoh (demo) berhasil dipulihkan');
+    }
   };
 
   const closeModal = () => {
@@ -407,7 +439,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 gap-6">
             <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
@@ -451,12 +483,12 @@ export default function App() {
               <PWAInstallButton />
               <button
                 type="button"
-                onClick={handleConfirmResetData}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 bg-white hover:bg-slate-50 rounded-lg transition-colors border border-slate-200 cursor-pointer whitespace-nowrap shrink-0"
-                title="Reset Data ke Awal"
+                onClick={() => setResetModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 rounded-lg transition-colors border border-slate-200 cursor-pointer whitespace-nowrap shrink-0"
+                title="Reset & Hapus Data"
               >
-                <RotateCcw className="w-4 h-4 text-slate-500" aria-hidden="true" />
-                <span className="hidden md:inline">Reset Demo</span>
+                <RotateCcw className="w-4 h-4 text-rose-600" aria-hidden="true" />
+                <span>Reset Data</span>
               </button>
               <button
                 type="button"
@@ -565,6 +597,19 @@ export default function App() {
         onManualSync={() => syncEWalletMutations(false)}
         onImportMutations={importEWalletMutations}
         onNotify={showToast}
+      />
+
+      <ResetDataModal
+        isOpen={resetModalOpen}
+        onClose={() => setResetModalOpen(false)}
+        totalIn={summary.totalIn}
+        countIn={summary.countIn}
+        totalOut={summary.totalOut}
+        countOut={summary.countOut}
+        totalDebt={summary.totalDebtUnpaid}
+        countDebt={summary.countDebtAll}
+        countAudits={audits.length}
+        onExecuteReset={handleExecuteReset}
       />
 
       <ConfirmModal
